@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Investment-Growth</title>
+  <link rel="stylesheet" href="calc-shared.css">
+  <script src="calc-shared.js"></script>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
+</head>
+
+<body>
+  <div class="investment-growth-calculator">
+    <form id="investment-calculator-form" class="calc-card">
+      <label for="initial_investment" class="calc-label">Initial Investment:</label>
+      <input type="number" id="initial_investment" class="calc-input" min="0" max="999999999" step="1000" value="1000">
+
+      <label for="monthly_contribution" class="calc-label">Monthly Investment:</label>
+      <input type="number" id="monthly_contribution" class="calc-input" min="0" max="999999999" step="1000" value="1000">
+
+      <label for="years" class="calc-label">Years:</label>
+      <input type="number" id="years" class="calc-input" min="0" max="50" step="1" value="1">
+
+      <label for="growth_rate" class="calc-label">Growth Rate (%):</label>
+      <input type="number" id="growth_rate" class="calc-input" min="-30" max="30" step=".1" value="1">
+
+      <label for="compounding_frequency" class="calc-label">Compounding Frequency:</label>
+      <select id="compounding_frequency" class="calc-input">
+        <option value="annually">Annually</option>
+        <option value="monthly">Monthly</option>
+      </select>
+
+      <button type="button" class="calc-btn" onclick="updateRealValueAndAreaChart()">Calculate</button>
+    </form>
+
+    <div id="results" class="calc-card calc-results">
+      <div>
+        Real Value: <span id="real_value"></span>
+      </div>
+      <div>
+        Total Interest: <span id="total_interest"></span>
+      </div>
+      <div id="error-message" class="calc-error">
+      </div>
+    </div>
+
+    <div>
+      <canvas id="area-chart"></canvas>
+    </div>
+    <div class="blur-container">
+      <canvas id="pieChart"></canvas>
+      </div>
+    <div class="blur-container" id="details_table"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
