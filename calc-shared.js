@@ -37,8 +37,8 @@
     const valid = Number.isFinite(value) && value >= min && value <= max;
     if (!element) return valid;
     element.classList.toggle('calc-input--invalid', !valid);
-    element.style.backgroundColor = valid ? 'white' : '#B00020';
-    element.style.color = valid ? 'black' : 'white';
+    element.style.backgroundColor = valid ? 'white' : '#F8D7DA';
+    element.style.color = valid ? 'black' : '#7A1C21';
     return valid;
   }
 

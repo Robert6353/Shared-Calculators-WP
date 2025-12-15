@@ -1,23 +1,9 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>Investment-Growth</title>
-  <link rel="stylesheet" href="calc-shared.css">
-  <script src="calc-shared.js"></script>
-  <link href="style.css" rel="stylesheet" type="text/css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
-</head>
-
-<body>
-  <div class="investment-growth-calculator">
+<div class="investment-growth-calculator">
     <form id="investment-calculator-form" class="calc-card">
-      <label for="initial_investment" class="calc-label">Initial Investment:</label>
+      <label for="initial_investment" class="calc-label">Initial Investment (£):</label>
       <input type="number" id="initial_investment" class="calc-input" min="0" max="999999999" step="1000" value="1000">
 
-      <label for="monthly_contribution" class="calc-label">Monthly Investment:</label>
+      <label for="monthly_contribution" class="calc-label">Monthly Investment (£):</label>
       <input type="number" id="monthly_contribution" class="calc-input" min="0" max="999999999" step="1000" value="1000">
 
       <label for="years" class="calc-label">Years:</label>
@@ -45,16 +31,17 @@
       <div id="error-message" class="calc-error">
       </div>
     </div>
-
-    <div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
+  <!-- Area Chart box -->
+  <div>
       <canvas id="area-chart"></canvas>
     </div>
+
+  <!-- Pie Chart box -->
     <div class="blur-container">
       <canvas id="pieChart"></canvas>
       </div>
-    <div class="blur-container" id="details_table"></div>
-  </div>
-  <script src="script.js"></script>
-</body>
 
-</html>
+      <!-- Details Table box -->
+      <div class="blur-container" id="details_table"></div>

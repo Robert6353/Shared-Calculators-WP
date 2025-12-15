@@ -1,163 +1,139 @@
-<!DOCTYPE html>
-<html>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>Inheritance Tax Calculator</title>
-  <link rel="stylesheet" href="calc-shared.css">
-  <script src="calc-shared.js"></script>
-  <link href="iht-style.css" rel="stylesheet" type="text/css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
-</head>
-
-<body>
-  <div class="iht-calculator">
-    <form id="iht-calculator-form">
-      <!-- Personal Status Section -->
-      <div class="form-section calc-card calc-card--muted">
-        <h2>1. Personal Status</h2>
-        <label for="marital_status" class="calc-label">What is your marital status?</label>
-        <select id="marital_status" class="calc-input">
-          <option value="married">Married or in a Civil Partnership</option>
-          <option value="single">Single</option>
-          <option value="divorced">Divorced</option>
-          <option value="widowed">Widowed</option>
-        </select>
-      </div>
-
-      <!-- Property Section -->
-      <div class="form-section calc-card calc-card--muted">
-        <h2>2. Property</h2>
-        <label for="main_residence" class="calc-label">Value of main home/residence:</label>
-        <input type="number" id="main_residence" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="to_descendants" class="calc-label">Is your main residence being left to children or grandchildren?</label>
-        <select id="to_descendants" class="calc-input">
-          <option value="yes">Yes</option>
-          <option value="no">No</option>
-        </select>
-
-        <label for="other_property" class="calc-label">Other property (second home, holiday home, etc.):</label>
-        <input type="number" id="other_property" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="mortgage" class="calc-label">Outstanding mortgage:</label>
-        <input type="number" id="mortgage" class="calc-input" min="0" max="999999999" step="1000" value="0">
-      </div>
-
-      <!-- Assets Section -->
-      <div class="form-section calc-card calc-card--muted">
-        <h2>3. Other Assets</h2>
-        <label for="savings" class="calc-label">Bank and building society accounts:</label>
-        <input type="number" id="savings" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="investments" class="calc-label">Investments (including stocks & shares):</label>
-        <input type="number" id="investments" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="valuables" class="calc-label">Valuables (jewelry, art, antiques, etc.):</label>
-        <input type="number" id="valuables" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="vehicles" class="calc-label">Cars, boats or caravans:</label>
-        <input type="number" id="vehicles" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="life_insurance" class="calc-label">Life insurance policies (not in trust):</label>
-        <input type="number" id="life_insurance" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="pension_lump" class="calc-label">Pensions lump sum (not in trust):</label>
-        <input type="number" id="pension_lump" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="other_assets" class="calc-label">Other assets:</label>
-        <input type="number" id="other_assets" class="calc-input" min="0" max="999999999" step="1000" value="0">
-      </div>
-
-      <!-- Deductions Section -->
-      <div class="form-section calc-card calc-card--muted">
-        <h2>4. Deductions & Relief</h2>
-        <label for="debts" class="calc-label">Outstanding debts (credit cards, loans, etc.):</label>
-        <input type="number" id="debts" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="funeral_costs" class="calc-label">Funeral expenses:</label>
-        <input type="number" id="funeral_costs" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="charity_percent" class="calc-label">Percentage left to charity (%):</label>
-        <input type="number" id="charity_percent" class="calc-input" min="0" max="100" step="1" value="0">
-
-        <label for="business_relief" class="calc-label">Business Property Relief value:</label>
-        <input type="number" id="business_relief" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="agricultural_relief" class="calc-label">Agricultural Property Relief value:</label>
-        <input type="number" id="agricultural_relief" class="calc-input" min="0" max="999999999" step="1000" value="0">
-      </div>
-
-      <!-- Gifts Section -->
-      <div class="form-section calc-card calc-card--muted">
-        <h2>5. Gifts</h2>
-        <label for="gifts_0_3" class="calc-label">Gifts given in last 3 years:</label>
-        <input type="number" id="gifts_0_3" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="gifts_3_4" class="calc-label">Gifts given between 3-4 years ago:</label>
-        <input type="number" id="gifts_3_4" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="gifts_4_5" class="calc-label">Gifts given between 4-5 years ago:</label>
-        <input type="number" id="gifts_4_5" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="gifts_5_6" class="calc-label">Gifts given between 5-6 years ago:</label>
-        <input type="number" id="gifts_5_6" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <label for="gifts_6_7" class="calc-label">Gifts given between 6-7 years ago:</label>
-        <input type="number" id="gifts_6_7" class="calc-input" min="0" max="999999999" step="1000" value="0">
-
-        <div class="info-text">Note: Annual gift allowance of £3,000 and small gifts up to £250 per person are exempt.</div>
-      </div>
-
-      <button type="button" class="calc-btn calc-btn--secondary" onclick="updateIHTCalculation()">Calculate</button>
-    </form>
-
-    <div id="results" class="calc-card calc-results">
-      <!-- Results Section -->
-      <div class="result-section calc-card calc-card--white">
-        <h2>Results</h2>
-        <div class="result-row">
-          <span class="label">Total Estate Value:</span>
-          <span id="total_estate" class="value">£0.00</span>
-        </div>
-        <div class="result-row">
-          <span class="label">Total Deductions:</span>
-          <span id="total_deductions" class="value">£0.00</span>
-        </div>
-        <div class="result-row">
-          <span class="label">Net Estate Value:</span>
-          <span id="net_estate" class="value">£0.00</span>
-        </div>
-        <div class="result-row">
-          <span class="label">Available Nil-Rate Band:</span>
-          <span id="nil_rate_band" class="value">£0.00</span>
-        </div>
-        <div class="result-row">
-          <span class="label">Taxable Amount:</span>
-          <span id="taxable_amount" class="value">£0.00</span>
-        </div>
-        <div class="result-row">
-          <span class="label">Tax Due:</span>
-          <span id="tax_due" class="value">£0.00</span>
-        </div>
-        <div class="result-row">
-          <span class="label">Effective Tax Rate:</span>
-          <span id="effective_rate" class="value">0.0%</span>
-        </div>
-      </div>
-
-      <!-- Estate Value Comparison Chart -->
-      <div class="chart-section calc-card calc-card--white blur-container">
-        <h2>Estate Value Breakdown</h2>
-        <canvas id="estateChart"></canvas>
-      </div>
-
-      <div id="error-message" class="calc-error"></div>
+<div class="iht-calculator">
+  <form id="iht-calculator-form">
+    <div class="form-section calc-card calc-card--muted">
+      <h2>1. Personal Status</h2>
+      <label for="marital_status" class="calc-label">What is your marital status?</label>
+      <select id="marital_status" class="calc-input">
+        <option value="married">Married or in a Civil Partnership</option>
+        <option value="single">Single</option>
+        <option value="divorced">Divorced</option>
+        <option value="widowed">Widowed</option>
+      </select>
     </div>
 
-  </div>
-  <script src="iht-script.js"></script>
-</body>
+    <div class="form-section calc-card calc-card--muted">
+      <h2>2. Property</h2>
+      <label for="main_residence" class="calc-label">Value of main home/residence (£):</label>
+      <input type="number" id="main_residence" class="calc-input" min="0" max="999999999" step="1000" value="0">
 
-</html>
+      <label for="to_descendants" class="calc-label">Is your main residence being left to children or grandchildren?</label>
+      <select id="to_descendants" class="calc-input">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="other_property" class="calc-label">Other property (second home, holiday home, etc.) (£):</label>
+      <input type="number" id="other_property" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="mortgage" class="calc-label">Outstanding mortgage (£):</label>
+      <input type="number" id="mortgage" class="calc-input" min="0" max="999999999" step="1000" value="0">
+    </div>
+
+    <div class="form-section calc-card calc-card--muted">
+      <h2>3. Other Assets</h2>
+      <label for="savings" class="calc-label">Bank and building society accounts (£):</label>
+      <input type="number" id="savings" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="investments" class="calc-label">Investments (including stocks & shares) (£):</label>
+      <input type="number" id="investments" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="valuables" class="calc-label">Valuables (jewelry, art, antiques, etc.) (£):</label>
+      <input type="number" id="valuables" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="vehicles" class="calc-label">Cars, boats or caravans (£):</label>
+      <input type="number" id="vehicles" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="life_insurance" class="calc-label">Life insurance policies (not in trust) (£):</label>
+      <input type="number" id="life_insurance" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="pension_lump" class="calc-label">Pensions lump sum (not in trust) (£):</label>
+      <input type="number" id="pension_lump" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="other_assets" class="calc-label">Other assets (£):</label>
+      <input type="number" id="other_assets" class="calc-input" min="0" max="999999999" step="1000" value="0">
+    </div>
+
+    <div class="form-section calc-card calc-card--muted">
+      <h2>4. Deductions & Relief</h2>
+      <label for="debts" class="calc-label">Outstanding debts (credit cards, loans, etc.) (£):</label>
+      <input type="number" id="debts" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="funeral_costs" class="calc-label">Funeral expenses (£):</label>
+      <input type="number" id="funeral_costs" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="charity_percent" class="calc-label">Percentage left to charity (%):</label>
+      <input type="number" id="charity_percent" class="calc-input" min="0" max="100" step="1" value="0">
+
+      <label for="business_relief" class="calc-label">Business Property Relief value (£):</label>
+      <input type="number" id="business_relief" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="agricultural_relief" class="calc-label">Agricultural Property Relief value (£):</label>
+      <input type="number" id="agricultural_relief" class="calc-input" min="0" max="999999999" step="1000" value="0">
+    </div>
+
+    <div class="form-section calc-card calc-card--muted">
+      <h2>5. Gifts</h2>
+      <label for="gifts_0_3" class="calc-label">Gifts given in last 3 years (£):</label>
+      <input type="number" id="gifts_0_3" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="gifts_3_4" class="calc-label">Gifts given between 3-4 years ago (£):</label>
+      <input type="number" id="gifts_3_4" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="gifts_4_5" class="calc-label">Gifts given between 4-5 years ago (£):</label>
+      <input type="number" id="gifts_4_5" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="gifts_5_6" class="calc-label">Gifts given between 5-6 years ago (£):</label>
+      <input type="number" id="gifts_5_6" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <label for="gifts_6_7" class="calc-label">Gifts given between 6-7 years ago (£):</label>
+      <input type="number" id="gifts_6_7" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+      <div class="info-text">Note: Annual gift allowance of £3,000 and small gifts up to £250 per person are exempt.</div>
+    </div>
+
+    <button type="button" class="calc-btn calc-btn--secondary" onclick="updateIHTCalculation()">Calculate</button>
+  </form>
+
+  <div id="results" class="calc-card calc-results">
+    <div class="result-section calc-card calc-card--white">
+      <h2>Results</h2>
+      <div class="result-row">
+        <span class="label">Total Estate Value:</span>
+        <span id="total_estate" class="value">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Total Deductions:</span>
+        <span id="total_deductions" class="value">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Net Estate Value:</span>
+        <span id="net_estate" class="value">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Available Nil-Rate Band:</span>
+        <span id="nil_rate_band" class="value">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Taxable Amount:</span>
+        <span id="taxable_amount" class="value">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Tax Due:</span>
+        <span id="tax_due" class="value">£0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="label">Effective Tax Rate:</span>
+        <span id="effective_rate" class="value">0.0%</span>
+      </div>
+    </div>
+
+    <div class="chart-section calc-card calc-card--white blur-container">
+      <h2>Estate Value Breakdown</h2>
+      <canvas id="estateChart"></canvas>
+    </div>
+
+    <div id="error-message" class="calc-error"></div>
+  </div>
+</div>

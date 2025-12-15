@@ -113,8 +113,8 @@ function buildProjection(initialInvestment, monthlyContribution, years, growthRa
 }
 
 function renderSummary({ investmentValue, totalInterest }) {
-  byId('real_value').textContent = formatDecimal(investmentValue);
-  byId('total_interest').textContent = formatDecimal(totalInterest);
+  byId('real_value').textContent = formatCurrency(investmentValue);
+  byId('total_interest').textContent = formatCurrency(totalInterest);
 }
 
 function renderProjectionTable(projection) {

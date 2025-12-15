@@ -1,0 +1,43 @@
+<div class="pension-value-calculator">
+  <form id="pension-calculator-form" class="calc-card">
+    <label for="current_age" class="calc-label">Current Age:</label>
+    <input type="number" id="current_age" class="calc-input" min="16" max="99" step="1" value="30">
+
+    <label for="retirement_age" class="calc-label">Retirement Age:</label>
+    <input type="number" id="retirement_age" class="calc-input" min="17" max="100" step="1" value="55">
+
+    <label for="existing_fund" class="calc-label">Existing Fund (£):</label>
+    <input type="number" id="existing_fund" class="calc-input" min="0" max="999999999" step="1000" value="0">
+
+    <label for="monthly_contribution" class="calc-label">Monthly Contributions (£):</label>
+    <input type="number" id="monthly_contribution" class="calc-input" min="0" max="999999999" step="100" value="500">
+
+    <label for="growth_rate" class="calc-label">Growth Rate (%):</label>
+    <input type="number" id="growth_rate" class="calc-input" min="-30" max="30" step="0.1" value="5">
+
+    <label for="inflation_rate" class="calc-label">Inflation (%):</label>
+    <input type="number" id="inflation_rate" class="calc-input" min="0" max="15" step="0.1" value="2.5">
+
+    <button type="button" class="calc-btn" onclick="updatePensionProjection()">Calculate</button>
+  </form>
+
+  <div id="pension-results" class="calc-card calc-results">
+    <div>
+      Retirement Fund Value: <span id="retirement_fund"></span>
+    </div>
+    <div>
+      Monthly Retirement Income: <span id="monthly_income"></span>
+    </div>
+    <div id="pension-error" class="calc-error"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
+
+<!-- Charts -->
+<div>
+  <canvas id="pension-area-chart"></canvas>
+</div>
+<div class="blur-container">
+  <canvas id="pension-pie-chart"></canvas>
+</div>
+<div class="blur-container" id="pension-details-table"></div>
