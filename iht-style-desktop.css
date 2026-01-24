@@ -1,0 +1,107 @@
+.iht-calculator {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Helvetica, sans-serif;
+}
+
+.form-section h2 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3498db;
+}
+
+.result-section h2 {
+  color: #2c3e50;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3498db;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-row .label {
+  color: #555;
+}
+
+.result-row .value {
+  font-weight: bold;
+  color: #333;
+}
+
+.chart-section h2 {
+  color: #2c3e50;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3498db;
+}
+
+#estateChart {
+  width: 100%;
+  max-height: 400px;
+  margin: 0 auto;
+}
+
+.info-text {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.iht-calculator--desktop #iht-calculator-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.iht-calculator--desktop .form-section {
+  margin: 0;
+  height: 100%;
+}
+
+.iht-calculator--desktop .column-1 {
+  grid-column: 1;
+}
+
+.iht-calculator--desktop .column-2 {
+  grid-column: 2;
+}
+
+.iht-calculator--desktop .grid-span-2 {
+  grid-column: 1 / -1;
+}
+
+.iht-calculator--desktop .calc-btn {
+  justify-self: stretch;
+}
+
+@media (max-width: 900px) {
+  .iht-calculator {
+    padding: 10px;
+  }
+
+  .iht-calculator--desktop #iht-calculator-form {
+    grid-template-columns: 1fr;
+  }
+
+  .iht-calculator--desktop .column-1,
+  .iht-calculator--desktop .column-2,
+  .iht-calculator--desktop .grid-span-2 {
+    grid-column: 1;
+  }
+}

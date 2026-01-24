@@ -1,0 +1,54 @@
+<div class="cashflow-calculator">
+  <form id="cashflow-calculator-form" class="calc-card">
+    <label for="cashflow_current_age" class="calc-label">Current Age:</label>
+    <input type="number" id="cashflow_current_age" class="calc-input" min="16" max="99" step="1" value="30">
+
+    <label for="cashflow_retirement_age" class="calc-label">Retirement Age:</label>
+    <input type="number" id="cashflow_retirement_age" class="calc-input" min="17" max="100" step="1" value="60">
+
+    <label for="cashflow_existing_fund" class="calc-label">Existing Fund (£):</label>
+    <input type="number" id="cashflow_existing_fund" class="calc-input" min="0" max="999999999" step="1000" value="50000">
+
+    <label for="cashflow_monthly_contribution" class="calc-label">Monthly Contributions (£):</label>
+    <input type="number" id="cashflow_monthly_contribution" class="calc-input" min="0" max="999999999" step="100" value="500">
+
+    <label for="cashflow_growth_rate" class="calc-label">Growth Rate (%):</label>
+    <input type="number" id="cashflow_growth_rate" class="calc-input" min="-30" max="30" step="0.1" value="5">
+
+    <label for="cashflow_inflation_rate" class="calc-label">Inflation (%):</label>
+    <input type="number" id="cashflow_inflation_rate" class="calc-input" min="0" max="15" step="0.1" value="2.5">
+
+    <label for="cashflow_gross_income_required" class="calc-label">Gross Annual Income Required (£):</label>
+    <input type="number" id="cashflow_gross_income_required" class="calc-input" min="0" max="999999999" step="1000" value="30000">
+
+    <button type="button" class="calc-btn" onclick="updateCashflowProjection()">Calculate</button>
+  </form>
+
+  <div id="cashflow-results" class="calc-card calc-results">
+    <div>
+      Retirement Fund Value: <span id="cashflow_retirement_fund"></span>
+    </div>
+    <div>
+      Monthly Pension: <span id="cashflow_monthly_pension"></span>
+    </div>
+    <div>
+      Fund Shortfall: <span id="cashflow_fund_shortfall"></span>
+    </div>
+    <div>
+      Annual Income Shortfall: <span id="cashflow_annual_shortfall"></span>
+    </div>
+    <div>
+      Additional Monthly Contribution Necessary: <span id="cashflow_additional_monthly"></span>
+    </div>
+    <div id="cashflow-error" class="calc-error"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1"></script>
+
+<div>
+  <canvas id="cashflow-area-chart"></canvas>
+</div>
+<div class="blur-container">
+  <canvas id="cashflow-pie-chart"></canvas>
+</div>
+<div class="blur-container" id="cashflow-details-table"></div>

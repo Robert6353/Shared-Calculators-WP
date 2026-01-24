@@ -11,7 +11,10 @@ const {
   validateInput,
   attachPopupObservers,
 } = CalcShared;
+const NIL_RATE_BAND_SINGLE = 325000;
+const RESIDENCE_NIL_RATE_BAND_SINGLE = 175000;
 const RNRB_TAPER_THRESHOLD = 2000000;
+const MAX_APR_BPR_ALLOWANCE = 1000000; // Combined 100% APR/BPR relief capped until 2030-31 freeze ends
 const TAPER_RELIEF = {
   '3_4': 0.2,
   '4_5': 0.4,
@@ -100,8 +103,6 @@ function validateFields(elements, values) {
 }
 
 function calculateIHT(values) {
-  const NILRATE_BAND = 325000;
-  const RESIDENCE_NILRATE_BAND = 175000;
   const STANDARD_RATE = 0.4;
   const REDUCED_RATE = 0.36;
 
@@ -126,12 +127,17 @@ function calculateIHT(values) {
   const totalEstateValue = totalPropertyValue + totalAssets + giftsWithTaperRelief;
   const netEstateValue = totalEstateValue - totalDeductions;
 
-  let availableNilRateBand = values.maritalStatus === 'married' ? NILRATE_BAND * 2 : NILRATE_BAND;
+  const nilRateBandBase =
+    values.maritalStatus === 'married' ? NIL_RATE_BAND_SINGLE * 2 : NIL_RATE_BAND_SINGLE;
+  let availableNilRateBand = nilRateBandBase;
 
   const canUseRNRB = values.mainResidence > 0 && values.toDescendants === 'yes';
   if (canUseRNRB) {
-    let rnrbAmount =
-      values.maritalStatus === 'married' ? RESIDENCE_NILRATE_BAND * 2 : RESIDENCE_NILRATE_BAND;
+    const rnrbBase =
+      values.maritalStatus === 'married'
+        ? RESIDENCE_NIL_RATE_BAND_SINGLE * 2
+        : RESIDENCE_NIL_RATE_BAND_SINGLE;
+    let rnrbAmount = rnrbBase;
 
     if (netEstateValue > RNRB_TAPER_THRESHOLD) {
       const excess = netEstateValue - RNRB_TAPER_THRESHOLD;
@@ -142,8 +148,12 @@ function calculateIHT(values) {
     availableNilRateBand += rnrbAmount;
   }
 
-  const totalReliefs = values.businessRelief + values.agriculturalRelief;
-  const valueAfterReliefs = netEstateValue - totalReliefs;
+  const aprBprRelief = Math.min(
+    Math.max(0, values.businessRelief + values.agriculturalRelief),
+    MAX_APR_BPR_ALLOWANCE
+  );
+  const cappedRelief = Math.min(aprBprRelief, Math.max(0, netEstateValue));
+  const valueAfterReliefs = netEstateValue - cappedRelief;
   const taxableAmount = Math.max(0, valueAfterReliefs - availableNilRateBand);
   const taxRate = values.charityPercent >= 10 ? REDUCED_RATE : STANDARD_RATE;
   const taxDue = taxableAmount * taxRate;
@@ -157,6 +167,7 @@ function calculateIHT(values) {
     taxableAmount,
     taxDue,
     effectiveRate,
+    cappedAprBprRelief: cappedRelief,
   };
 }
 
@@ -170,6 +181,11 @@ function renderResults(result) {
   const effectiveRateElement = byId('effective_rate');
   if (effectiveRateElement) {
     effectiveRateElement.textContent = `${result.effectiveRate.toFixed(1)}%`;
+  }
+
+  const aprBprElement = byId('apr_bpr_relief_applied');
+  if (aprBprElement) {
+    aprBprElement.textContent = formatCurrency(result.cappedAprBprRelief || 0);
   }
 }
 
