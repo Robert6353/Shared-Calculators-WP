@@ -9,8 +9,9 @@ This project contains the web calculators embedded in the WordPress site. Each c
 - [script.js](script.js) — investment growth calculator.
 - [pension-script.js](pension-script.js) — retirement fund projection calculator.
 - [cashflow-script.js](cashflow-script.js) — cashflow sufficiency calculator.
+- [iht-script.js](iht-script.js) — inheritance tax liability calculator.
 - [assets/calc-tokens.css](assets/calc-tokens.css) — design token definitions used across experiences.
-- HTML entry points such as [index.html](index.html), [pension-index.html](pension-index.html), and [cashflow-index.html](cashflow-index.html) load the calculators in Elementor.
+- HTML entry points such as [index.html](index.html), [pension-index.html](pension-index.html), [cashflow-index.html](cashflow-index.html), and [iht-index.html](iht-index.html) load the calculators in Elementor. Use [iht-index-desktop.html](iht-index-desktop.html) for the bespoke desktop layout.
 
 ## Shared Behaviour
 
@@ -58,6 +59,13 @@ Every calculator tracks Calculate button clicks. After four valid submissions th
 - **Visuals**: line chart including the required fund line, summary metrics for fund shortfall, annual shortfall, and suggested additional contribution, plus a detailed table and pie chart.
 - **Popup**: uses `CASHFLOW_POPUP_ID` (update with the Elementor popup ID once assigned). Follows the same four-click trigger sequence and overlay logic.
 
+### Inheritance Tax ([iht-script.js](iht-script.js))
+
+- **Inputs**: estate composition (property, liquid assets, valuables), liabilities, relief-eligible assets, lifetime gifts, marital status, and charity percentage.
+- **Computation**: aggregates the estate, applies taper-relieved gifts, calculates available nil-rate bands (including residence and transferable allowances), caps APR/BPR relief at the frozen allowance, and derives taxable value, tax due, and effective rate based on charity rate reductions.
+- **Visuals**: stacked bar chart of estate breakdown plus output tiles for net estate, nil-rate band availability, taxable amount, tax due, effective rate, and APR/BPR relief applied.
+- **Popup**: uses `POPUP_ID = 3513` and reuses the shared four-click trigger with blur overlay management.
+
 ## Configuration Reference
 
 | Calculator | Popup constant | Location |
@@ -65,6 +73,7 @@ Every calculator tracks Calculate button clicks. After four valid submissions th
 | Investment growth | `POPUP_ID` | [script.js](script.js#L6-L8) |
 | Pension projection | `PENSION_POPUP_ID` | [pension-script.js](pension-script.js#L1-L12) |
 | Cashflow projection | `CASHFLOW_POPUP_ID` | [cashflow-script.js](cashflow-script.js#L1-L20) |
+| Inheritance tax | `POPUP_ID` | [iht-script.js](iht-script.js#L1-L24) |
 
 Adjust these IDs to match the Elementor popup for the respective page. The click threshold is currently four interactions; update the comparison within each `handlePopupTrigger()` if a different cadence is required.
 
@@ -79,6 +88,8 @@ Adjust these IDs to match the Elementor popup for the respective page. The click
 | `MIN_GROWTH` / `MAX_GROWTH` | -30 / 30 | Annual growth rate bounds to validate user input. | All calculators |
 | `MAX_INFLATION` | 15 | Inflation rate ceiling for pension and cashflow calculators. | [pension-script.js](pension-script.js#L1-L44), [cashflow-script.js](cashflow-script.js#L1-L49) |
 | `MIN_AGE` / `MAX_AGE` | 16 / 100 | Valid age range for pension and cashflow inputs. | [pension-script.js](pension-script.js#L1-L46), [cashflow-script.js](cashflow-script.js#L1-L51) |
+| `MONEY_LIMIT` | 999,999,999 | Upper bound for inheritance tax monetary inputs. | [iht-script.js](iht-script.js#L1-L32) |
+| `MAX_CHARITY_PERCENT` | 100 | Validates charitable donation percentage for reduced rate eligibility. | [iht-script.js](iht-script.js#L1-L33) |
 
 Update these values when business rules change; the calculators read directly from the constants near the top of each script.
 
