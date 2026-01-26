@@ -6,11 +6,20 @@ const MAX_AGE = 100;
 const MIN_AGE = 16;
 const MONTHS_PER_YEAR = 12;
 const RETIREMENT_YEARS = 20;
+const CASHFLOW_POPUP_ID = 0; // TODO: replace with this calculator's popup ID
 
 let areaChart;
 let pieChart;
+let clickCount = 0;
 
-const { byId, formatCurrency, validateInput } = CalcShared;
+const {
+  byId,
+  formatCurrency,
+  validateInput,
+  hasSubmittedContactForm,
+  toggleBlurOverlay,
+  attachPopupObservers,
+} = CalcShared;
 
 const TEXT = {
   areaChartTitle: 'Cash Flow Projection',
@@ -18,10 +27,10 @@ const TEXT = {
     fundValue: 'Retirement Fund Value',
     requiredFund: 'Target Fund',
     totalContributions: 'Total Contributions',
-    realGrowth: 'Growth Rate - Inflation',
+    realGrowth: 'Growth Rate After Inflation',
   },
-  pieLabels: ['Existing Fund', 'Total Contributions', 'Growth Rate - Inflation'],
-  tableHeaders: ['Age', 'Fund Value', 'Total Contributions', 'Growth Rate - Inflation'],
+  pieLabels: ['Existing Fund', 'Total Contributions', 'Growth Rate After Inflation'],
+  tableHeaders: ['Age', 'Fund Value', 'Total Contributions', 'Growth Rate After Inflation'],
   validationError: 'Please check the highlighted inputs.',
 };
 
@@ -196,8 +205,8 @@ function ensureAreaChart() {
         {
           label: TEXT.datasetLabels.fundValue,
           data: [],
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          borderColor: 'rgba(75, 192, 192, 1)',
+          backgroundColor: 'rgba(33, 150, 243, 0.2)',
+          borderColor: 'rgba(33, 150, 243, 1)',
           borderWidth: 1,
           tension: 0.2,
           pointRadius: 3,
@@ -302,6 +311,20 @@ function setError(message) {
   errorBox.style.display = message ? 'block' : 'none';
 }
 
+function handlePopupTrigger() {
+  if (hasSubmittedContactForm()) {
+    return;
+  }
+
+  clickCount += 1;
+  if (clickCount !== 4) return;
+
+  clickCount = 0;
+  if (typeof elementorProFrontend !== 'undefined' && elementorProFrontend.modules?.popup) {
+    elementorProFrontend.modules.popup.showPopup({ id: CASHFLOW_POPUP_ID });
+  }
+}
+
 function updateCashflowProjection() {
   const inputData = collectInputs();
   if (!inputData) {
@@ -356,6 +379,13 @@ function updateCashflowProjection() {
   renderProjectionTable(projection);
   updateAreaChartData(projection, requiredFund);
   updatePieChart(existingFund, finalYear.totalContributions, finalYear.totalRealGrowth);
+
+  toggleBlurOverlay();
+  handlePopupTrigger();
 }
 
-document.addEventListener('DOMContentLoaded', updateCashflowProjection);
+document.addEventListener('DOMContentLoaded', () => {
+  clickCount = 0;
+  attachPopupObservers();
+  updateCashflowProjection();
+});

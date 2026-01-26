@@ -26,7 +26,7 @@
     );
   }
 
-  function formatCurrency(value, fractionDigits = 2) {
+  function formatCurrency(value, fractionDigits = 0) {
     return `£${Number(value).toLocaleString(undefined, {
       minimumFractionDigits: fractionDigits,
       maximumFractionDigits: fractionDigits,

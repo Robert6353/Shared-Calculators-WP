@@ -161,8 +161,8 @@ function ensureAreaChart() {
         {
           label: 'Investment Value',
           data: [],
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          borderColor: 'rgba(75, 192, 192, 1)',
+          backgroundColor: 'rgba(33, 150, 243, 0.2)',
+          borderColor: 'rgba(33, 150, 243, 1)',
           borderWidth: 1,
           tension: 0.2,
           pointStyle: 'circle',

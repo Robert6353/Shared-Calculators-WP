@@ -6,22 +6,31 @@ const MAX_AGE = 100;
 const MIN_AGE = 16;
 const MONTHS_PER_YEAR = 12;
 const RETIREMENT_YEARS = 20;
+const PENSION_POPUP_ID = 3516;
 
 let areaChart;
 let pieChart;
+let clickCount = 0;
 
-const { byId, formatCurrency, validateInput } = CalcShared;
+const {
+  byId,
+  formatCurrency,
+  validateInput,
+  hasSubmittedContactForm,
+  toggleBlurOverlay,
+  attachPopupObservers,
+} = CalcShared;
 
 const TEXT = {
   areaChartTitle: 'Retirement Fund Projection',
   datasetLabels: {
     pensionValue: 'Retirement Fund Value',
-    totalRealGrowth: 'Growth Rate - Inflation',
+    totalRealGrowth: 'Growth Rate After Inflation',
     initialBalance: 'Existing Fund',
     totalContributions: 'Total Contributions',
   },
-  pieLabels: ['Existing Fund', 'Total Contributions', 'Growth Rate - Inflation'],
-  tableHeaders: ['Year', 'Retirement Fund Value', 'Total Contributions', 'Growth Rate - Inflation'],
+  pieLabels: ['Existing Fund', 'Total Contributions', 'Growth Rate After Inflation'],
+  tableHeaders: ['Year', 'Retirement Fund Value', 'Total Contributions', 'Growth Rate After Inflation'],
   validationError: 'Please check the highlighted inputs.',
 };
 
@@ -75,18 +84,18 @@ function calculateRealRate(growthRate, inflationRate) {
 function calculateProjection(existingFund, monthlyContribution, years, realRate) {
     const periods = years * MONTHS_PER_YEAR;
     const ratePerPeriod = realRate / MONTHS_PER_YEAR;
+    const totalContributions = existingFund + monthlyContribution * periods;
 
     let pensionValue;
     if (!Number.isFinite(ratePerPeriod) || ratePerPeriod === 0) {
-      pensionValue = existingFund + monthlyContribution * periods;
+      pensionValue = totalContributions;
     } else {
       const growthFactor = Math.pow(1 + ratePerPeriod, periods);
       pensionValue = existingFund * growthFactor +
         monthlyContribution * ((growthFactor - 1) / ratePerPeriod);
     }
 
-    const totalContributions = monthlyContribution * periods;
-    const totalRealGrowth = pensionValue - existingFund - totalContributions;
+    const totalRealGrowth = pensionValue - totalContributions;
 
     return { pensionValue, totalContributions, totalRealGrowth };
   }
@@ -160,8 +169,8 @@ function ensureAreaChart() {
           {
             label: TEXT.datasetLabels.pensionValue,
             data: [],
-            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-            borderColor: 'rgba(75, 192, 192, 1)',
+            backgroundColor: 'rgba(33, 150, 243, 0.2)',
+            borderColor: 'rgba(33, 150, 243, 1)',
             borderWidth: 1,
             tension: 0.2,
             pointRadius: 3,
@@ -235,7 +244,7 @@ function updateAreaChartData(projection, monthlyContribution, existingFund) {
     chart.data.datasets[0].data = projection.map((point) => point.pensionValue);
     chart.data.datasets[1].data = projection.map((point) => point.totalRealGrowth);
     chart.data.datasets[2].data = projection.map(() => existingFund);
-    chart.data.datasets[3].data = projection.map((point) => monthlyContribution * point.year * MONTHS_PER_YEAR);
+    chart.data.datasets[3].data = projection.map((point) => point.totalContributions);
     chart.update();
   }
 
@@ -253,7 +262,7 @@ function updatePieChart(existingFund, totalContributions, totalRealGrowth) {
         labels: TEXT.pieLabels,
         datasets: [
           {
-            data: [existingFund, totalContributions, totalRealGrowth],
+            data: [existingFund, Math.max(totalContributions - existingFund, 0), totalRealGrowth],
             backgroundColor: ['#FF6384', '#36A2EB', 'rgba(153, 102, 255, 0.2)'],
             hoverBackgroundColor: ['#FF6384', '#36A2EB', 'rgba(153, 102, 255, 1)'],
           },
@@ -270,6 +279,20 @@ function setError(message) {
     if (!errorBox) return;
     errorBox.textContent = message || '';
     errorBox.style.display = message ? 'block' : 'none';
+  }
+
+function handlePopupTrigger() {
+    if (hasSubmittedContactForm()) {
+      return;
+    }
+
+    clickCount += 1;
+    if (clickCount !== 4) return;
+
+    clickCount = 0;
+    if (typeof elementorProFrontend !== 'undefined' && elementorProFrontend.modules?.popup) {
+      elementorProFrontend.modules.popup.showPopup({ id: PENSION_POPUP_ID });
+    }
   }
 
 function updatePensionProjection() {
@@ -300,6 +323,13 @@ function updatePensionProjection() {
     renderProjectionTable(projection);
     updateAreaChartData(projection, monthlyContribution, existingFund);
     updatePieChart(existingFund, finalYear.totalContributions, finalYear.totalRealGrowth);
+
+    toggleBlurOverlay();
+    handlePopupTrigger();
   }
 
-document.addEventListener('DOMContentLoaded', updatePensionProjection);
+document.addEventListener('DOMContentLoaded', () => {
+    clickCount = 0;
+    attachPopupObservers();
+    updatePensionProjection();
+  });
